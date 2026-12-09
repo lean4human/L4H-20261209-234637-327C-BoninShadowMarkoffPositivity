@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234637-327C-BoninShadowMarkoffPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(\\alpha,\\beta,\\gamma)\\in\\mathbb{N}^3$ be distinct from $(0,0,0)$, with $0\\in\\mathbb{N}$. Start the shadow Markoff tree at $(1,\\alpha,1,\\beta,1,\\gamma)$. Take the mandatory right move and then the mandatory left move. After that, allow every finite word in the two moves, including the empty word.\n\nProve that all six entries of every node, including the root and the nodes reached by the two mandatory moves, belong to $\\mathbb{N}$ if and only if $\\gamma>0$ and the point $(\\alpha/\\gamma,\\beta/\\gamma)$ lies in the rational convex hull of $(0,0)$, $(1/2,0)$, $(1,1)$, and $(0,2)$. These are the projective vertices $(0:0:1)$, $(1:0:2)$, $(1:1:1)$, and $(0:2:1)$ in the chart $\\gamma=1$.",
+          "title": "Bonin’s Conjecture 1 on positivity in the rooted shadow Markoff tree",
+          "value": "The quadrilateral describes exactly which initial shadows give nonnegative integers on every branch of the rooted tree. It replaces the unspecified polygon in Theorem 2 with four explicit vertices."
+        },
+        "zh": {
+          "statement": "取不同于 $(0,0,0)$ 的 $(\\alpha,\\beta,\\gamma)\\in\\mathbb{N}^3$，其中 $0\\in\\mathbb{N}$。以 $(1,\\alpha,1,\\beta,1,\\gamma)$ 为影子马尔可夫树的根。先按规定右移一步，再左移一步，随后允许由左右两种操作组成的任意有限序列，包括空序列。\n\n证明所有节点的六个坐标都属于 $\\mathbb{N}$，当且仅当 $\\gamma>0$ 且 $(\\alpha/\\gamma,\\beta/\\gamma)$ 落在 $(0,0)$、$(1/2,0)$、$(1,1)$、$(0,2)$ 的有理凸包内。节点包括根与最初两步所得节点。这四个顶点是射影点 $(0:0:1)$、$(1:0:2)$、$(1:1:1)$、$(0:2:1)$ 在 $\\gamma=1$ 坐标图中的表示。",
+          "title": "Bonin 关于有根影子马尔可夫树正性的猜想 1",
+          "value": "这个四边形精确刻画了哪些初始影子能使有根树每条分支上的坐标始终为非负整数，并为定理 2 中的多边形给出四个明确顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathan Bonin"
+        ],
+        "locator": "§1, p. 3, Equation (8) and Conjecture 1. Equations (5)–(7) are on p. 2. The rooted order is in §2, p. 4, and the path definition is in §5, p. 9.",
+        "path": "README.md",
+        "prior_credit": "Bonin and Valentin Ovsienko posed the positivity characterization in their 2023 paper, as Bonin notes on p. 3. Bonin proposed the four vertices in Conjecture 1. His Theorem 2 addresses the convexity of the region, and §5 gives numerical evidence. The cited TrureTuring theorem proves both directions of the rooted-tree characterization.",
+        "revision": "f3469cb80a67fbfc80f078cd1a3cc064b4b51241",
+        "sha256": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042"
+      },
+      "state": "preparing",
+      "target_digest": "cee7d8f0c3cbad6088a2ebe32d5288a8d999c89c062789bc43064730587443ce"
+    }
+  }
 }
