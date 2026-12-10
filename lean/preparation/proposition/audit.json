@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Individual entries may be zero as in the paper’s vertex examples. The all-zero triple has no projective class.",
+      "clause": "initial-shadows",
+      "conclusion": "For each admissible initial triple the remaining obligation is the full rooted-tree equivalence.",
+      "definitions": "The initial shadow labels alpha, beta and gamma correspond in order to al, be and ga.",
+      "dependencies": "Lean uses the ordinary natural-number type and casts the initial coordinates to rationals for the path.",
+      "hypotheses": "The initial triple is a triple of naturals and is required to differ from the all-zero triple.",
+      "nonvacuity": "The source uses the admissible triples (0,0,1) and (1,1,1) in Sections 4.1 and 4.3.",
+      "quantifiers": "The target quantifies universally over the three natural shadows al, be and ga.",
+      "scope_and_credit": "The initial dual triple is Bonin’s Equation (7) on page 2, with the projective reading on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left step reads the old shadow y even when it is zero. The reachable ordinary coordinate b is positive.",
+      "clause": "left-mutation",
+      "conclusion": "The new ordinary coordinate is (a²+c²)/b and its shadow is (-uy+2ax+2cz)/b with u the new coordinate.",
+      "definitions": "The left step mutates the second ordinary-shadow pair and orders the output as old first, old third, new pair.",
+      "dependencies": "The formula uses rational field operations, Equation (6) with relabeling, and the order in the left case of path.",
+      "hypotheses": "The input is the ordered rational sextuple (a,x,b,y,c,z). The left divisor is the old ordinary coordinate b.",
+      "nonvacuity": "The mandatory second move is left. Its ordinary input (1,1,2) produces the ordinary triple (1,2,5).",
+      "quantifiers": "The left branch of step applies at each occurrence of l in the prefixed finite path.",
+      "scope_and_credit": "Bonin specifies this reordering in the left branch of his Section 5 path code on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right step reads the old shadow x even when it is zero. The reachable ordinary coordinate a is positive.",
+      "clause": "right-mutation",
+      "conclusion": "The new ordinary coordinate is (b²+c²)/a and its shadow is (-vx+2by+2cz)/a with v the new coordinate.",
+      "definitions": "The right step mutates the first ordinary-shadow pair and orders the output as old third, old second, new pair.",
+      "dependencies": "The formula uses rational field operations, Equation (6) and the order in the right case of path.",
+      "hypotheses": "The input is the ordered rational sextuple (a,x,b,y,c,z). The right divisor is the old ordinary coordinate a.",
+      "nonvacuity": "The mandatory first move is right. On the ordinary root (1,1,1) it produces (1,1,2).",
+      "quantifiers": "The right branch of step applies at each occurrence of r in the prefixed finite path.",
+      "scope_and_credit": "Bonin specifies this reordering in the right branch of his Section 5 path code on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty continuation still includes the root and both mandatory nodes, with ordinary triples (1,1,1), (1,1,2) and (1,2,5).",
+      "clause": "root-and-all-finite-paths",
+      "conclusion": "The path includes the starting sextuple and every sextuple obtained by a prefix of the prefixed move word.",
+      "definitions": "The path uses scanl from the sextuple (1,al,1,be,1,ga) with the prefix r followed by l.",
+      "dependencies": "The node order follows the accumulator order of List.scanl and the two explicit branches of step.",
+      "hypotheses": "The input continuation is any finite list over the two constructors l and r, including the empty list.",
+      "nonvacuity": "The empty word provides an actual three-node path. Longer continuations add one node for each further move.",
+      "quantifiers": "Every finite list of the two moves is quantified, and the target checks each member of the node list for that continuation.",
+      "scope_and_credit": "Section 2 gives the initial triples and Section 5 page 9 gives the prefix r then l and the recorded root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero natural witness is valid. A negative value or a nonintegral rational value cannot be such a witness.",
+      "clause": "natural-node-entries",
+      "conclusion": "All three ordinary entries and all three shadow entries must simultaneously be nonnegative integers.",
+      "definitions": "IsNatNode means equality of the rational sextuple to the componentwise casts of six natural numbers.",
+      "dependencies": "This predicate uses only equality, natural witnesses and the natural-to-rational casts in the tuple order of path.",
+      "hypotheses": "The path entries are rationals. Their membership in the image of the naturals is asserted by the left side.",
+      "nonvacuity": "Section 4.1 has root (1,0,1,0,1,1), which already exhibits natural entries and zero shadows.",
+      "quantifiers": "The universal node test applies to every node of every finite continuation and requires six witnesses for each node.",
+      "scope_and_credit": "Bonin’s Equation (8) on page 3 requires membership of all six coordinates in the naturals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four vertices and their edges are included. A nonzero triple with gamma zero is outside the region condition.",
+      "clause": "rational-projective-region",
+      "conclusion": "The right side uses membership in the closed convex hull over the rationals of precisely these four points.",
+      "definitions": "The chart sends (alpha:beta:gamma) to (alpha/gamma,beta/gamma). The four image vertices are (0,0), (1/2,0), (1,1) and (0,2).",
+      "dependencies": "The target uses convexHull over ℚ and the two rational quotients of the cast initial shadows.",
+      "hypotheses": "Positive gamma is a conjunct of the region condition and ensures the chart is defined there.",
+      "nonvacuity": "Initial triple (1,0,2) gives the stated rational vertex (1/2,0), and (0,0,1) gives (0,0).",
+      "quantifiers": "The region is tested at the normalized point of each admissible natural initial triple.",
+      "scope_and_credit": "The four projective vertices and their affine representatives are those of Bonin’s Conjecture 1 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem handles the inclusive boundary of the quadrilateral and includes nonzero initial triples with gamma zero in its outer quantifier.",
+      "clause": "both-implications",
+      "conclusion": "Both implications are required. Whole-tree membership forces the chart condition, and the chart condition implies whole-tree membership.",
+      "definitions": "The left predicate combines path and IsNatNode. The right predicate combines positive gamma with rational hull membership.",
+      "dependencies": "The target is the displayed biconditional over the frozen definitions. The separate TrureTuring result has both implications for those same definitions.",
+      "hypotheses": "Nonzero natural initial shadows are the outer hypothesis. Positive gamma occurs only in the right-hand conjunction.",
+      "nonvacuity": "Bonin’s Lemma 3 supplies a whole-tree example at (1,1,1). The region visibly contains its normalized point (1,1).",
+      "quantifiers": "For every nonzero natural initial triple the equivalence relates the universal finite-path predicate to one region test.",
+      "scope_and_credit": "Bonin’s 2023 reference [3] posed the positivity characterization with Ovsienko. Bonin’s Conjecture 1 specifies the vertices for his rooted tree. Theorem 2 gives an unspecified polygon.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dcf29eb8ae15be26d9862493ed2fae14fa6a4e167816df1309aa99f729bee75d",
+  "repository": "lean4human/L4H-20261209-234637-327C-BoninShadowMarkoffPositivity",
+  "reviewer_operation": "site-review-UWwZNHyIDzUH3wq0uuWv-Zd1kk6nsvfAk6K7tPPlNmM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the initial triple and projective nonzero condition, each mutation and pair ordering, the root and every finite path with the mandatory prefix, all six natural entries, the explicit rational quadrilateral and both implications. The audit compares these frozen excerpts to the paper’s Equations (5)–(8), Conjecture 1, the whole-tree equivalence in Theorem 2 and the rooted path code on page 9. The vertex examples in Section 4 confirm the inclusion of zero shadows. The quantifiers are those of the rooted tree, with reorderings prescribed by the two moves.",
+  "source_digest": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042",
+  "target_id": "proposition"
+}
