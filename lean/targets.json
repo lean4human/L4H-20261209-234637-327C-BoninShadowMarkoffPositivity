@@ -24,6 +24,30 @@
           "value": "这个四边形精确刻画了哪些初始影子能使有根树每条分支上的坐标始终为非负整数，并为定理 2 中的多边形给出四个明确顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty continuation and the two mandatory nodes are included. The hull includes its edges and vertices. Gamma equal to zero makes the right-hand condition false.",
+        "correspondence": {
+          "conclusion": "All six entries of every reachable node are natural exactly when gamma is positive and the normalized point lies in the specified rational quadrilateral.",
+          "correspondence": "The Lean binders and IsNatNode carry the natural domains, step and scanl carry the two mutations and root prefix, and the final iff carries both directions with the rational convexHull.",
+          "definitions": "Equations (5)–(7) give the mutation and root. The path code fixes the tuple order and the right-then-left prefix. The four projective vertices are evaluated in the gamma = 1 chart.",
+          "hypotheses": "The initial shadows are natural numbers with at least one nonzero entry. The rooted continuation is any finite list of the two moves.",
+          "reviewer": "site-review-UWwZNHyIDzUH3wq0uuWv-Zd1kk6nsvfAk6K7tPPlNmM",
+          "scope": "The formal target uses the rooted tree specified by Bonin’s Section 5 path and its per-move reorderings. The quantifiers cover each node on every finite continuation of that tree.",
+          "source_statement": "Bonin, arXiv:2403.07668v2, Section 1 page 3, Equation (8) and Conjecture 1, together with the rooted tree in Section 2 page 4 and Section 5 page 9."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the move, step, path, natural-node test and rational hull. The pinned TrureTuring theorem belongs to the separate proof submission.",
+        "domains": "Natural initial shadows and natural node witnesses include zero. The mutation tuples and the affine chart computations use rationals.",
+        "evidence": {
+          "audit_sha256": "a6a315673e7f725c1f7a4016750d8a9d0893eb9f1761bb69c2a4ad8d72d02c97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dcf29eb8ae15be26d9862493ed2fae14fa6a4e167816df1309aa99f729bee75d"
+        },
+        "nonvacuity": "The empty continuation yields three nodes. The source exhibits the initial triples (0,0,1) and (1,1,1), and Lemma 3 proves positivity at (1,1,1).",
+        "preparer": "site-publication-f3469cb80a67fbfc80f078cd1a3cc064b4b51241",
+        "reviewer": "site-review-UWwZNHyIDzUH3wq0uuWv-Zd1kk6nsvfAk6K7tPPlNmM",
+        "source_sha256": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042",
+        "target_digest": "cee7d8f0c3cbad6088a2ebe32d5288a8d999c89c062789bc43064730587443ce"
+      },
       "source": {
         "authors": [
           "Nathan Bonin"
@@ -34,7 +58,7 @@
         "revision": "f3469cb80a67fbfc80f078cd1a3cc064b4b51241",
         "sha256": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cee7d8f0c3cbad6088a2ebe32d5288a8d999c89c062789bc43064730587443ce"
     }
   }
