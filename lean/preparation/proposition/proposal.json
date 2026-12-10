@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(\\alpha,\\beta,\\gamma)\\in\\mathbb{N}^3$ be distinct from $(0,0,0)$, with $0\\in\\mathbb{N}$.",
+      "id": "initial-shadows",
+      "lean_fragment": "∀ al be ga : ℕ, (al, be, ga) ≠ (0, 0, 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write a node as $(a,x,b,y,c,z)$, recording each ordinary coordinate next to its shadow. The left move mutates the second pair and gives\n$$\n(a,x,c,z,u,(-uy+2ax+2cz)/b),\\qquad u=(a^2+c^2)/b.\n$$",
+      "id": "left-mutation",
+      "lean_fragment": "  | (a, al, b, be, c, ga), .l =>\n      let cNew := (a ^ 2 + c ^ 2) / b\n      (a, al, c, ga, cNew, (-cNew * be + 2 * a * al + 2 * c * ga) / b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The right move mutates the first pair and gives\n$$\n(c,z,b,y,v,(-vx+2by+2cz)/a),\\qquad v=(b^2+c^2)/a.\n$$\nAll operations in these formulas take place in $\\mathbb{Q}$. Each move includes the reordering shown in the formula.",
+      "id": "right-mutation",
+      "lean_fragment": "  | (a, al, b, be, c, ga), .r =>\n      let cNew := (b ^ 2 + c ^ 2) / a\n      (c, ga, b, be, cNew, (-cNew * al + 2 * b * be + 2 * c * ga) / a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start the shadow Markoff tree at $(1,\\alpha,1,\\beta,1,\\gamma)$. Take the mandatory right move and then the mandatory left move. After that, allow every finite word in the two moves, including the empty word.",
+      "id": "root-and-all-finite-paths",
+      "lean_fragment": "def BoninShadowMarkoff.path (al be ga : ℚ) (moves : List BoninShadowMarkoff.Move) :\n    List (ℚ × ℚ × ℚ × ℚ × ℚ × ℚ) :=\n  (BoninShadowMarkoff.Move.r :: BoninShadowMarkoff.Move.l :: moves).scanl\n    BoninShadowMarkoff.step (1, al, 1, be, 1, ga)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all six entries of every node, including the root and the nodes reached by the two mandatory moves, belong to $\\mathbb{N}$",
+      "id": "natural-node-entries",
+      "lean_fragment": "/-- All six coordinates belong to the natural numbers, as in Equation (8). -/\ndef BoninShadowMarkoff.IsNatNode (t : ℚ × ℚ × ℚ × ℚ × ℚ × ℚ) : Prop :=\n  ∃ a al b be c ga : ℕ, t = ((a : ℚ), (al : ℚ), (b : ℚ), (be : ℚ), (c : ℚ), (ga : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gamma>0$ and the point $(\\alpha/\\gamma,\\beta/\\gamma)$ lies in the rational convex hull of $(0,0)$, $(1/2,0)$, $(1,1)$, and $(0,2)$. These are the projective vertices $(0:0:1)$, $(1:0:2)$, $(1:1:1)$, and $(0:2:1)$ in the chart $\\gamma=1$.",
+      "id": "rational-projective-region",
+      "lean_fragment": "/-- The four vertices of Conjecture 1 in the chart `γ = 1`. -/\nnoncomputable def BoninShadowMarkoff.quadrilateral : Set (ℚ × ℚ) :=\n  convexHull ℚ {(0, 0), (1 / 2, 0), (1, 1), (0, 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that all six entries of every node, including the root and the nodes reached by the two mandatory moves, belong to $\\mathbb{N}$ if and only if $\\gamma>0$ and the point $(\\alpha/\\gamma,\\beta/\\gamma)$ lies in the rational convex hull of $(0,0)$, $(1/2,0)$, $(1,1)$, and $(0,2)$.",
+      "id": "both-implications",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ al be ga : ℕ, (al, be, ga) ≠ (0, 0, 0) →\n    ((∀ moves : List BoninShadowMarkoff.Move, ∀ t ∈ BoninShadowMarkoff.path al be ga moves,\n      BoninShadowMarkoff.IsNatNode t) ↔\n      (0 < ga ∧ ((al : ℚ) / ga, (be : ℚ) / ga) ∈ BoninShadowMarkoff.quadrilateral))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3469cb80a67fbfc80f078cd1a3cc064b4b51241",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states both directions for all nonzero natural initial triples in Bonin’s rooted tree, using every finite continuation and a rational convex hull with four explicit vertices.",
+      "credit": "Bonin and Valentin Ovsienko posed the positivity characterization in their 2023 work, as Bonin records on page 3. Nathan Bonin proposed the four vertices in Conjecture 1. TrureTuring supplies the separately cited formal proof of the rooted-tree statement.",
+      "motivation": "Initial shadows can become negative along the Markoff tree. Bonin’s Theorem 2 gives the admissible projective region as a convex polygon, and Conjecture 1 specifies its vertices.",
+      "statement": "Let $(\\alpha,\\beta,\\gamma)\\in\\mathbb{N}^3$ be distinct from $(0,0,0)$, with $0\\in\\mathbb{N}$. Start the shadow Markoff tree at $(1,\\alpha,1,\\beta,1,\\gamma)$. Take the mandatory right move and then the mandatory left move. After that, allow every finite word in the two moves, including the empty word.\n\nProve that all six entries of every node, including the root and the nodes reached by the two mandatory moves, belong to $\\mathbb{N}$ if and only if $\\gamma>0$ and the point $(\\alpha/\\gamma,\\beta/\\gamma)$ lies in the rational convex hull of $(0,0)$, $(1/2,0)$, $(1,1)$, and $(0,2)$. These are the projective vertices $(0:0:1)$, $(1:0:2)$, $(1:1:1)$, and $(0:2:1)$ in the chart $\\gamma=1$.",
+      "title": "Bonin’s Conjecture 1 on positivity in the rooted shadow Markoff tree"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个非零自然数初始三元组陈述双向刻画，覆盖有根树的每条有限路径，并用四个顶点的有理凸包给出射影区域。",
+      "credit": "论文第 3 页将正性分类的提问归于 Bonin 与 Valentin Ovsienko 的 2023 年合著。四顶点猜想由 Nathan Bonin 提出。另引 TrureTuring 对所录有根命题的形式化证明。",
+      "motivation": "初始影子经过马尔可夫树的变换可能变成负数。Bonin 的定理 2 给出一个凸多边形，猜想 1 进一步指定该区域的四个顶点。",
+      "statement": "取不同于 $(0,0,0)$ 的 $(\\alpha,\\beta,\\gamma)\\in\\mathbb{N}^3$，其中 $0\\in\\mathbb{N}$。以 $(1,\\alpha,1,\\beta,1,\\gamma)$ 为影子马尔可夫树的根。先按规定右移一步，再左移一步，随后允许由左右两种操作组成的任意有限序列，包括空序列。\n\n证明所有节点的六个坐标都属于 $\\mathbb{N}$，当且仅当 $\\gamma>0$ 且 $(\\alpha/\\gamma,\\beta/\\gamma)$ 落在 $(0,0)$、$(1/2,0)$、$(1,1)$、$(0,2)$ 的有理凸包内。节点包括根与最初两步所得节点。这四个顶点是射影点 $(0:0:1)$、$(1:0:2)$、$(1:1:1)$、$(0:2:1)$ 在 $\\gamma=1$ 坐标图中的表示。",
+      "title": "Bonin 关于有根影子马尔可夫树正性的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234637-327C-BoninShadowMarkoffPositivity",
+  "review_scope": {
+    "boundary_cases": "The empty continuation and the two mandatory nodes are included. The hull includes its edges and vertices. Gamma equal to zero makes the right-hand condition false.",
+    "correspondence": {
+      "conclusion": "All six entries of every reachable node are natural exactly when gamma is positive and the normalized point lies in the specified rational quadrilateral.",
+      "correspondence": "The Lean binders and IsNatNode carry the natural domains, step and scanl carry the two mutations and root prefix, and the final iff carries both directions with the rational convexHull.",
+      "definitions": "Equations (5)–(7) give the mutation and root. The path code fixes the tuple order and the right-then-left prefix. The four projective vertices are evaluated in the gamma = 1 chart.",
+      "hypotheses": "The initial shadows are natural numbers with at least one nonzero entry. The rooted continuation is any finite list of the two moves.",
+      "reviewer": "site-review-UWwZNHyIDzUH3wq0uuWv-Zd1kk6nsvfAk6K7tPPlNmM",
+      "scope": "The formal target uses the rooted tree specified by Bonin’s Section 5 path and its per-move reorderings. The quantifiers cover each node on every finite continuation of that tree.",
+      "source_statement": "Bonin, arXiv:2403.07668v2, Section 1 page 3, Equation (8) and Conjecture 1, together with the rooted tree in Section 2 page 4 and Section 5 page 9."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the move, step, path, natural-node test and rational hull. The pinned TrureTuring theorem belongs to the separate proof submission.",
+    "domains": "Natural initial shadows and natural node witnesses include zero. The mutation tuples and the affine chart computations use rationals.",
+    "nonvacuity": "The empty continuation yields three nodes. The source exhibits the initial triples (0,0,1) and (1,1,1), and Lemma 3 proves positivity at (1,1,1).",
+    "preparer": "site-publication-f3469cb80a67fbfc80f078cd1a3cc064b4b51241",
+    "reviewer": "site-review-UWwZNHyIDzUH3wq0uuWv-Zd1kk6nsvfAk6K7tPPlNmM",
+    "source_sha256": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042",
+    "target_digest": "cee7d8f0c3cbad6088a2ebe32d5288a8d999c89c062789bc43064730587443ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathan Bonin"
+    ],
+    "locator": "§1, p. 3, Equation (8) and Conjecture 1. Equations (5)–(7) are on p. 2. The rooted order is in §2, p. 4, and the path definition is in §5, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Bonin and Valentin Ovsienko posed the positivity characterization in their 2023 paper, as Bonin notes on p. 3. Bonin proposed the four vertices in Conjecture 1. His Theorem 2 addresses the convexity of the region, and §5 gives numerical evidence. The cited TrureTuring theorem proves both directions of the rooted-tree characterization.",
+    "revision": "f3469cb80a67fbfc80f078cd1a3cc064b4b51241",
+    "sha256": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042"
+  },
+  "source_digest": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042",
+  "sources": {
+    "README.md": {
+      "sha256": "8271c8b3b0ade413316e27c5402fa7844a34a57086bf6fcc698de52606e6c042"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive BoninShadowMarkoff.Move where\n  | l\n  | r\n\n/-- The left and right mutations in the source's `path` function. -/\ndef BoninShadowMarkoff.step :\n    (ℚ × ℚ × ℚ × ℚ × ℚ × ℚ) → BoninShadowMarkoff.Move → (ℚ × ℚ × ℚ × ℚ × ℚ × ℚ)\n  | (a, al, b, be, c, ga), .l =>\n      let cNew := (a ^ 2 + c ^ 2) / b\n      (a, al, c, ga, cNew, (-cNew * be + 2 * a * al + 2 * c * ga) / b)\n  | (a, al, b, be, c, ga), .r =>\n      let cNew := (b ^ 2 + c ^ 2) / a\n      (c, ga, b, be, cNew, (-cNew * al + 2 * b * be + 2 * c * ga) / a)\n\n/-- This list includes the root and the nodes after the mandatory right and left moves. -/\ndef BoninShadowMarkoff.path (al be ga : ℚ) (moves : List BoninShadowMarkoff.Move) :\n    List (ℚ × ℚ × ℚ × ℚ × ℚ × ℚ) :=\n  (BoninShadowMarkoff.Move.r :: BoninShadowMarkoff.Move.l :: moves).scanl\n    BoninShadowMarkoff.step (1, al, 1, be, 1, ga)\n\n/-- All six coordinates belong to the natural numbers, as in Equation (8). -/\ndef BoninShadowMarkoff.IsNatNode (t : ℚ × ℚ × ℚ × ℚ × ℚ × ℚ) : Prop :=\n  ∃ a al b be c ga : ℕ, t = ((a : ℚ), (al : ℚ), (b : ℚ), (be : ℚ), (c : ℚ), (ga : ℚ))\n\n/-- The four vertices of Conjecture 1 in the chart `γ = 1`. -/\nnoncomputable def BoninShadowMarkoff.quadrilateral : Set (ℚ × ℚ) :=\n  convexHull ℚ {(0, 0), (1 / 2, 0), (1, 1), (0, 2)}\n\n/-- Bonin's Conjecture 1 for the rooted shadow Markoff tree. -/\ndef wishpool_target_prop : Prop :=\n  ∀ al be ga : ℕ, (al, be, ga) ≠ (0, 0, 0) →\n    ((∀ moves : List BoninShadowMarkoff.Move, ∀ t ∈ BoninShadowMarkoff.path al be ga moves,\n      BoninShadowMarkoff.IsNatNode t) ↔\n      (0 < ga ∧ ((al : ℚ) / ga, (be : ℚ) / ga) ∈ BoninShadowMarkoff.quadrilateral))\n",
+    "state": "preparing",
+    "target_digest": "cee7d8f0c3cbad6088a2ebe32d5288a8d999c89c062789bc43064730587443ce"
+  },
+  "target_id": "proposition"
+}
