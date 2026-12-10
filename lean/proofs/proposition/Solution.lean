@@ -31,9 +31,13 @@ private theorem boninScan_eq (moves : List BoninShadowMarkoff.Move)
 private theorem boninPath_eq (al be ga : ℚ) (moves : List BoninShadowMarkoff.Move) :
     BoninShadowMarkoffPositivity.path al be ga (moves.map boninMoveEquiv) =
       BoninShadowMarkoff.path al be ga moves := by
-  simpa only [BoninShadowMarkoffPositivity.path, BoninShadowMarkoff.path,
-    List.map_cons, boninMoveEquiv] using
-    (boninScan_eq (.r :: .l :: moves) (1, al, 1, be, 1, ga))
+  let prefixedMoves := BoninShadowMarkoff.Move.r :: BoninShadowMarkoff.Move.l :: moves
+  have hMoves : prefixedMoves.map boninMoveEquiv =
+      BoninShadowMarkoffPositivity.Move.r :: BoninShadowMarkoffPositivity.Move.l ::
+        moves.map boninMoveEquiv := rfl
+  unfold BoninShadowMarkoffPositivity.path BoninShadowMarkoff.path
+  rw [← hMoves]
+  exact boninScan_eq prefixedMoves (1, al, 1, be, 1, ga)
 
 private theorem boninMoves_map_symm (moves : List BoninShadowMarkoffPositivity.Move) :
     (moves.map boninMoveEquiv.symm).map boninMoveEquiv = moves := by
